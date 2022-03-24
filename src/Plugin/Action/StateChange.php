@@ -261,7 +261,8 @@ class StateChange extends ConfigurableActionBase implements ContainerFactoryPlug
    *   The latest revision of content entity.
    */
   protected function loadLatestRevision(ContentEntityInterface $entity) {
-    return $this->moderationInfo->getLatestRevision($entity->getEntityTypeId(), $entity->id());
+    $storage = $this->entityTypeManager->getStorage($entity->getEntityTypeId());
+    return $storage->loadRevision($storage->getLatestRevisionId($entity->id()));
   }
 
   /**
